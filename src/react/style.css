@@ -1,0 +1,86 @@
+/* dns-walkthrough: the step picture. Theme it with these custom properties. */
+.dw-picture {
+  --dw-dim: rgba(20, 22, 20, 0.38);
+  --dw-mark: #dcf46a;
+  --dw-mark-edge: #262b28;
+  --dw-ignore: #b3261e;
+  --dw-slot-ink: #111111;
+  --dw-radius: 8px;
+  --dw-line: rgba(38, 43, 40, 0.15);
+
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--dw-line);
+  border-radius: var(--dw-radius);
+  background: #ffffff;
+}
+
+.dw-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dw-picture svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dw-picture .dw-slot {
+  fill: var(--dw-slot-ink);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.dw-picture .dw-dim {
+  fill: var(--dw-dim);
+}
+
+.dw-picture .dw-do {
+  fill: none;
+  stroke: var(--dw-mark-edge);
+  stroke-width: 7;
+}
+
+.dw-picture .dw-do-inner {
+  fill: none;
+  stroke: var(--dw-mark);
+  stroke-width: 4;
+}
+
+.dw-picture .dw-row {
+  fill: none;
+  stroke: var(--dw-mark);
+  stroke-width: 3;
+}
+
+.dw-picture .dw-ignore {
+  fill: none;
+  stroke: var(--dw-ignore);
+  stroke-width: 4;
+  stroke-dasharray: 14 8;
+}
+
+.dw-picture .dw-ignore-label rect {
+  fill: var(--dw-ignore);
+}
+
+.dw-picture .dw-ignore-label text {
+  fill: #ffffff;
+  font: 600 22px Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dw-picture .dw-do-inner {
+    animation: dw-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes dw-pulse {
+    50% {
+      stroke-width: 9;
+    }
+  }
+}

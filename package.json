@@ -1,0 +1,65 @@
+{
+  "name": "@yuvalt/dns-walkthrough",
+  "version": "0.1.0",
+  "description": "Step-by-step, picture-based instructions for changing DNS records at each DNS host, and the engine that turns the records you need into the steps your customer follows.",
+  "license": "MIT",
+  "author": "Yuval Tal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuvalt/dns-walkthrough.git"
+  },
+  "keywords": ["dns", "domain", "a-record", "cname", "godaddy", "namecheap", "squarespace", "walkthrough", "onboarding"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "guides",
+    "NOTICE.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./style.css": "./dist/react/style.css",
+    "./guides/*": "./guides/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/react/style.css dist/react/style.css",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "example": "vite example"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.11"
+  }
+}

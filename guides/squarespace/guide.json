@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "squarespace",
+  "name": "Squarespace",
+  "nameservers": [],
+  "recordsPage": "https://account.squarespace.com/domains",
+  "help": {
+    "default": "https://support.squarespace.com/hc/en-us/articles/360002101888-Adding-custom-DNS-records-to-your-Squarespace-managed-domain"
+  },
+  "status": "text",
+  "checked": "2026-11-27",
+  "toCheck": [
+    "The exact names on Squarespace's own screens: \"DNS\", \"Add record\" (Shopify's guide writes ADD RECORD), \"Save\", the field names Host, Type and Data.",
+    "Whether a domain starts with a \"Squarespace Defaults\" group of records, and how that group is removed.",
+    "Whether there is a direct link to one domain's DNS page.",
+    "The nameservers that identify Squarespace.",
+    "Whether accounts that came from Google Domains sign in with Google."
+  ],
+  "rules": { "apexName": "@", "nameFormat": "relative", "apexCname": false },
+  "types": [],
+  "fieldNames": { "name": "Host", "value": "Data", "priority": "Priority" },
+  "notes": [
+    "Domains bought through Google Domains moved to Squarespace in 2023. Their records are here now.",
+    "Squarespace asks for the password again (or the two-step code) before it lets you change a record.",
+    "Deleting a record asks you to confirm.",
+    "No DNS option for the domain means its records are kept somewhere else, not at Squarespace."
+  ],
+  "guides": {
+    "open": [
+      {
+        "id": "sign-in",
+        "text": "Open Squarespace's Domains page, and sign in with the account {domain} is in.",
+        "tip": "Bought it through Google Domains? It's at Squarespace now.",
+        "opensRecordsPage": true
+      },
+      {
+        "id": "dns-page",
+        "text": "Click {domain}, then DNS in the panel on the side.",
+        "tip": "No DNS there? Your domain's records are kept somewhere else, not at Squarespace."
+      }
+    ],
+    "edit": [
+      {
+        "id": "find-row",
+        "text": "Find the record with Host {name}. Hover over it and click its pencil.",
+        "tip": "Squarespace may ask for your password again first. Leave the other records as they are."
+      },
+      { "id": "change-type", "text": "Change Type to {typeLabel}.", "when": "typeDiffers" },
+      {
+        "id": "change-value",
+        "text": "Replace what is in Data with {value}, then click Save.",
+        "values": ["value"]
+      }
+    ],
+    "add": [
+      { "id": "add-new", "text": "Click Add record." },
+      {
+        "id": "fill",
+        "text": "Choose {typeLabel} under Type. Put {name} in Host and {value} in Data, then click Save.",
+        "values": ["name", "value"]
+      }
+    ],
+    "remove": [
+      {
+        "id": "find-bin",
+        "text": "Find the {typeLabel} record with Host {name}, and click the trash can beside it.",
+        "tip": "Squarespace may ask for your password again first."
+      },
+      { "id": "confirm", "text": "Click Confirm." }
+    ]
+  }
+}

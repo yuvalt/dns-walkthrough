@@ -1,0 +1,11 @@
+export { parseGuide, Guide, Step, Highlight, Slot, PictureInfo, RecordType } from './schema.ts';
+export type { GuideInput } from './schema.ts';
+export { defaultReplaces, isInTheWay, normalizeCurrent, normalizeName, normalizeValue, sameRecord } from './records.ts';
+export type { CurrentRecord, DesiredRecord, Replaces } from './records.ts';
+export { compare } from './compare.ts';
+export type { RecordState } from './compare.ts';
+export { plan } from './plan.ts';
+export type { Action, Plan, PlanInput, PlannedPicture, PlannedStep, Problem, StepValue } from './plan.ts';
+export { fillText, toParts } from './fill.ts';
+export type { Field, Part } from './fill.ts';
+export { detectHost } from './detect.ts';

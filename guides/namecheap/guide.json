@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "id": "namecheap",
+  "name": "Namecheap",
+  "nameservers": ["registrar-servers.com"],
+  "recordsPage": "https://ap.www.namecheap.com/Domains/DomainControlPanel/{domain}/advancedns",
+  "help": {
+    "default": "https://www.namecheap.com/support/knowledgebase/article.aspx/434/2237/how-do-i-set-up-host-records-for-a-domain",
+    "A": "https://www.namecheap.com/support/knowledgebase/article.aspx/319/2237/how-can-i-set-up-an-a-address-record-for-my-domain",
+    "MX": "https://www.namecheap.com/support/knowledgebase/article.aspx/322/2237/how-can-i-set-up-mx-records-required-for-mail-service"
+  },
+  "status": "pictures",
+  "toCheck": [
+    "Whether clicking a row's bin asks for confirmation.",
+    "The addresses a URL Redirect Record answers with, so a lookup's A records can be shown as Namecheap's list shows them."
+  ],
+  "rules": { "apexName": "@", "nameFormat": "relative", "apexCname": false },
+  "types": ["A", "CNAME"],
+  "typeLabels": {
+    "A": "A Record",
+    "AAAA": "AAAA Record",
+    "CNAME": "CNAME Record",
+    "TXT": "TXT Record",
+    "MX": "MX Record",
+    "CAA": "CAA Record"
+  },
+  "fieldNames": { "name": "Host", "value": "Value", "priority": "Priority" },
+  "notes": [
+    "A new Namecheap domain has a URL Redirect Record on @ and a CNAME Record named www pointing at Namecheap's parking page.",
+    "Host Records shows a few rows at first. SHOW MORE under the list shows the rest.",
+    "A row is changed by clicking it; the green tick at its end saves it, the red cross cancels it.",
+    "MX records live under Mail Settings, further down, with its own ADD NEW RECORD, once Mail Settings is set to Custom MX.",
+    "No Advanced DNS tab, or no Host Records on it, means the domain uses other nameservers: its records are kept somewhere else.",
+    "Namecheap doesn't allow a CNAME Record on @."
+  ],
+  "pictures": {
+    "sign-in.jpg": { "size": [1400, 686], "checked": "2026-11-27" },
+    "dns-page.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-11-27",
+      "slots": [{ "at": [0.226, 0.382], "text": "{domain}", "size": 24, "weight": 600, "color": "#333333" }]
+    },
+    "records.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-11-27",
+      "slots": [
+        { "at": [0.219, 0.389], "text": "{now:@:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.219, 0.481], "text": "{now:www:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.481], "text": "{now:www:value}", "color": "#5b9c9f" }
+      ]
+    },
+    "edit.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-11-27",
+      "slots": [
+        { "at": [0.219, 0.389], "text": "{now:@:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.219, 0.479], "text": "{typeLabel}", "size": 15, "color": "#333333" },
+        { "at": [0.374, 0.483], "text": "{name}", "size": 15, "color": "#333333" },
+        { "at": [0.482, 0.483], "text": "{value}", "size": 15, "color": "#333333" }
+      ]
+    },
+    "add-type.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-11-27",
+      "slots": [
+        { "at": [0.219, 0.276], "text": "{now:@:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.276], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.219, 0.367], "text": "{now:www:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.367], "text": "{now:www:value}", "color": "#5b9c9f" }
+      ]
+    },
+    "add-A.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-11-27",
+      "slots": [
+        { "at": [0.219, 0.276], "text": "{now:@:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.276], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.219, 0.367], "text": "{now:www:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.367], "text": "{now:www:value}", "color": "#5b9c9f" },
+        { "at": [0.374, 0.461], "text": "{name}", "size": 15, "color": "#333333" },
+        { "at": [0.482, 0.461], "text": "{value}", "size": 15, "color": "#333333" }
+      ]
+    },
+    "add-CNAME.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-11-27",
+      "slots": [
+        { "at": [0.219, 0.389], "text": "{now:@:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.219, 0.481], "text": "{now:www:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.481], "text": "{now:www:value}", "color": "#5b9c9f" },
+        { "at": [0.374, 0.574], "text": "{name}", "size": 15, "color": "#333333" },
+        { "at": [0.482, 0.574], "text": "{value}", "size": 15, "color": "#333333" }
+      ]
+    }
+  },
+  "guides": {
+    "open": [
+      {
+        "id": "sign-in",
+        "text": "Open Namecheap, and sign in with the account {domain} is in.",
+        "picture": "sign-in.jpg",
+        "highlights": [
+          { "rect": [0.036, 0.431, 0.44, 0.363] },
+          { "rect": [0.036, 0.656, 0.164, 0.032], "kind": "row" },
+          { "rect": [0.511, 0.322, 0.466, 0.678], "kind": "ignore", "label": "notThis" }
+        ],
+        "tip": "Can't get in? \"Forgot username or password?\" is under the password.",
+        "opensRecordsPage": true
+      },
+      {
+        "id": "dns-page",
+        "text": "Namecheap opens {domain} on its Advanced DNS tab. Scroll down to Host Records.",
+        "picture": "dns-page.jpg",
+        "highlights": [
+          { "rect": [0.68, 0.442, 0.106, 0.117] },
+          { "rect": [0.183, 0.697, 0.08, 0.036] }
+        ],
+        "tip": "No Advanced DNS tab, or no Host Records on it? Your domain's records are kept somewhere else, not at Namecheap."
+      }
+    ],
+    "edit": [
+      {
+        "id": "find-row",
+        "text": "Under Host Records, click the row with Host {name}.",
+        "picture": "records.jpg",
+        "highlights": {
+          "byName": {
+            "@": [{ "rect": [0.183, 0.344, 0.763, 0.092] }],
+            "www": [{ "rect": [0.183, 0.436, 0.763, 0.093] }],
+            "*": [{ "rect": [0.183, 0.344, 0.763, 0.185] }]
+          }
+        },
+        "tip": "Only a few rows showing? Click SHOW MORE under the list. Leave the other rows as they are."
+      },
+      {
+        "id": "change-type",
+        "text": "Change Type to {typeLabel}.",
+        "picture": "edit.jpg",
+        "highlights": [{ "rect": [0.219, 0.464, 0.136, 0.036] }],
+        "when": "typeDiffers"
+      },
+      {
+        "id": "change-value",
+        "text": "Replace what is in Value with {value}, then click the green tick at the end of the row.",
+        "picture": "edit.jpg",
+        "highlights": [
+          { "rect": [0.482, 0.466, 0.287, 0.034] },
+          { "rect": [0.894, 0.465, 0.014, 0.031] }
+        ],
+        "values": ["value"]
+      }
+    ],
+    "add": [
+      {
+        "id": "add-new",
+        "text": "Click ADD NEW RECORD under the Host Records list, and choose {typeLabel}.",
+        "picture": "add-type.jpg",
+        "loop": "add-record.mp4",
+        "highlights": {
+          "byType": {
+            "A": [{ "rect": [0.219, 0.48, 0.136, 0.042] }],
+            "CNAME": [{ "rect": [0.219, 0.703, 0.136, 0.031] }]
+          }
+        },
+        "tip": "Not the ADD NEW RECORD under Mail Settings, further down: that one is for email."
+      },
+      {
+        "id": "fill",
+        "text": "Put {name} in Host and {value} in Value, then click the green tick.",
+        "picture": { "A": "add-A.jpg", "CNAME": "add-CNAME.jpg" },
+        "highlights": {
+          "byType": {
+            "A": [
+              { "rect": [0.374, 0.446, 0.091, 0.035] },
+              { "rect": [0.482, 0.446, 0.287, 0.035] },
+              { "rect": [0.894, 0.445, 0.014, 0.031] }
+            ],
+            "CNAME": [
+              { "rect": [0.374, 0.56, 0.091, 0.034] },
+              { "rect": [0.482, 0.56, 0.287, 0.034] },
+              { "rect": [0.894, 0.558, 0.014, 0.031] }
+            ]
+          }
+        },
+        "values": ["name", "value"]
+      }
+    ],
+    "remove": [
+      {
+        "id": "find-bin",
+        "text": "Find the row with Type {typeLabel} and Host {name}, and click its bin.",
+        "picture": "records.jpg",
+        "highlights": [{ "rect": [0.913, 0.355, 0.026, 0.155] }],
+        "tip": "Only a few rows showing? Click SHOW MORE under the list."
+      },
+      {
+        "id": "confirm",
+        "text": "If Namecheap asks, confirm that you want to delete it."
+      }
+    ]
+  }
+}
