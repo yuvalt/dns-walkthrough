@@ -284,18 +284,35 @@ function highlightsFor(st: Step, action: Action | undefined): Highlight[] {
   return [...byName, ...byType];
 }
 
-/** A slot's text: the reader's values, what their list shows now, or their nameservers. */
+/**
+ * A slot's text: the reader's values, what their list shows now, the row the step acts on, or
+ * their nameservers.
+ */
 function slotText(template: string, action: Action | undefined, values: Values, ctx: Ctx): string {
   const ns = ctx.input.nameservers ?? [];
 
-  const withNow = template
+  // What the list shows first on a name: the type a host lists first, else any.
+  const now = (on: string | undefined): CurrentRecord | undefined =>
+    SHOWN_FIRST.map((t) => ctx.current.find((c) => c.name === on && c.type === t)).find(Boolean) ??
+    ctx.current.find((c) => c.name === on);
+
+  // The row this step acts on, when it is on that name: the record being changed or removed.
+  const acted = (on: string): CurrentRecord | undefined => {
+    if (!action || action.record.name !== on) return undefined;
+    if (action.kind === 'edit') return action.from;
+    return action.kind === 'remove' ? action.record : undefined;
+  };
+
+  const filled = template
     .replace(/\{now:(?:([^:}]+):)?(type|value)\}/g, (_, name: string | undefined, k: 'type' | 'value') => {
-      const on = name ?? action?.record.name;
-      const r = SHOWN_FIRST.map((t) => ctx.current.find((c) => c.name === on && c.type === t)).find(Boolean)
-        ?? ctx.current.find((c) => c.name === on);
+      const r = now(name ?? action?.record.name);
+      return r ? shown(r, ctx)[k] : '';
+    })
+    .replace(/\{row:([^:}]+):(type|value)\}/g, (_, name: string, k: 'type' | 'value') => {
+      const r = acted(name) ?? now(name);
       return r ? shown(r, ctx)[k] : '';
     })
     .replace(/\{ns:(\d)\}/g, (_, n: string) => ns[Number(n) - 1] ?? '');
 
-  return fillText(withNow, values);
+  return fillText(filled, values);
 }

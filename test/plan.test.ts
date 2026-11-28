@@ -77,7 +77,7 @@ describe('GoDaddy', () => {
 
     expect(p.actions.map((a) => a.id)).toEqual(['apex-remove-1', 'apex-edit', 'www-edit']);
     expect(text(p.steps.find((s) => s.id === 'apex-remove-1.find-bin')!.text)).toBe(
-      'Find the row with Type AAAA and Name @, and click its bin.',
+      'Find the row with Type AAAA, Name @ and Value 2001:db8::7, and click its bin.',
     );
   });
 
@@ -96,9 +96,17 @@ describe('Namecheap', () => {
 
     expect(p.actions.map((a) => a.id)).toEqual(['apex-remove-1', 'apex-edit', 'www-edit']);
     expect(text(p.steps.find((s) => s.id === 'apex-remove-1.find-bin')!.text)).toBe(
-      'Find the row with Type A Record and Host @, and click its bin.',
+      'Find the row with Type A Record, Host @ and Value 198.51.100.7, and click its bin.',
     );
     expect(p.steps.find((s) => s.id === 'www-edit.change-value')!.values[0]!.label).toBe('Value');
+
+    // The list's @ row is drawn as the one to remove, then as the one left to change.
+    const atRow = (id: string) => p.steps.find((s) => s.id === id)!.picture!.slots.map((s) => s.text);
+    expect(atRow('apex-remove-1.find-bin')).toContain('198.51.100.7');
+    expect(atRow('apex-edit.find-row')).toContain('198.51.100.6');
+    expect(atRow('apex-edit.find-row')).not.toContain('198.51.100.7');
+    // Only that row's bin is ringed.
+    expect(p.steps.find((s) => s.id === 'apex-remove-1.find-bin')!.picture!.highlights).toHaveLength(2);
   });
 
   it('opens the domain\'s own Advanced DNS page', () => {

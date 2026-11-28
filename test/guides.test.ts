@@ -12,7 +12,7 @@ const STEP_PLACEHOLDERS = new Set(['domain', 'name', 'value', 'type', 'typeLabel
 const OPEN_PLACEHOLDERS = new Set(['domain']);
 
 /** A slot may also show what the list holds now, and the nameservers. */
-const SLOT_PLACEHOLDER = /^(domain|name|value|type|typeLabel|priority|now:(type|value)|now:[^:]+:(type|value)|ns:\d)$/;
+const SLOT_PLACEHOLDER = /^(domain|name|value|type|typeLabel|priority|now:(type|value)|now:[^:]+:(type|value)|row:[^:]+:(type|value)|ns:\d)$/;
 
 /** A JPEG's width and height, from its start-of-frame marker. */
 function jpegSize(file: string): [number, number] {

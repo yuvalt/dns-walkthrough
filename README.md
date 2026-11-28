@@ -88,6 +88,11 @@ import '@yuvalt/dns-walkthrough/style.css';
 {step.picture && <StepPicture picture={step.picture} alt="Your DNS host's page, with the place to click highlighted" />}
 ```
 
+`StepPicture` shows only the part of the host's page around what the step rings, so it can be
+read on a phone; pass `crop={false}` for the whole page, as in a larger view. Theme it with the
+custom properties at the top of `style.css`: `--dw-dim` (the shade over the rest of the page),
+`--dw-mark` and `--dw-mark-edge` (the ring), `--dw-ignore`, `--dw-slot-ink`, `--dw-radius`.
+
 Serve the package's `guides/` folder as static files under `assetBase`. The pictures change
 when hosts change their sites, so serve the copy from the version you installed.
 
@@ -168,6 +173,9 @@ the real value, so the picture matches their screen. A slot's text may use:
 - `{domain}`, `{name}`, `{value}`, `{typeLabel}`, `{priority}`: the record this step is about;
 - `{now:type}`, `{now:value}`: what the list shows now on this step's record's name;
 - `{now:@:type}`, `{now:www:value}`: the same, for a named row;
+- `{row:@:type}`, `{row:www:value}`: a named row as this step sees it: the record it changes or
+  removes when it acts on that name, otherwise what the list shows now. Use it for a list the
+  reader picks a row from, so a name with two records shows the one to act on;
 - `{ns:1}`, `{ns:2}`: the domain's nameservers;
 - plain text for what is the same for everyone at that host.
 

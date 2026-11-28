@@ -1,7 +1,7 @@
 /* dns-walkthrough: the step picture. Theme it with these custom properties. */
 .dw-picture {
-  --dw-dim: rgba(20, 22, 20, 0.38);
-  --dw-mark: #dcf46a;
+  --dw-dim: rgba(20, 22, 20, 0.24);
+  --dw-mark: #ffb000;
   --dw-mark-edge: #262b28;
   --dw-ignore: #b3261e;
   --dw-slot-ink: #111111;
@@ -17,8 +17,9 @@
 }
 
 .dw-picture img {
+  position: absolute;
   display: block;
-  width: 100%;
+  max-width: none;
   height: auto;
 }
 

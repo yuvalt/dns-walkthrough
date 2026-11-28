@@ -44,10 +44,10 @@
       "size": [1400, 686],
       "checked": "2026-11-27",
       "slots": [
-        { "at": [0.219, 0.389], "text": "{now:@:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f" },
-        { "at": [0.219, 0.481], "text": "{now:www:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.481], "text": "{now:www:value}", "color": "#5b9c9f" }
+        { "at": [0.219, 0.389], "text": "{row:@:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{row:@:value}", "color": "#5b9c9f" },
+        { "at": [0.219, 0.481], "text": "{row:www:type}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.481], "text": "{row:www:value}", "color": "#5b9c9f" }
       ]
     },
     "edit.jpg": {
@@ -100,7 +100,7 @@
     "open": [
       {
         "id": "sign-in",
-        "text": "Open Namecheap, and sign in with the account {domain} is in.",
+        "text": "Open Namecheap and sign in to the account that holds {domain}.",
         "picture": "sign-in.jpg",
         "highlights": [
           { "rect": [0.036, 0.431, 0.44, 0.363] },
@@ -133,7 +133,7 @@
             "*": [{ "rect": [0.183, 0.344, 0.763, 0.185] }]
           }
         },
-        "tip": "Only a few rows showing? Click SHOW MORE under the list. Leave the other rows as they are."
+        "tip": "Only a few rows showing? Click SHOW MORE under the list. Leave the other rows as they are. Your email uses its own rows (MX), so leave those as they are and it keeps working."
       },
       {
         "id": "change-type",
@@ -191,10 +191,22 @@
     "remove": [
       {
         "id": "find-bin",
-        "text": "Find the row with Type {typeLabel} and Host {name}, and click its bin.",
+        "text": "Find the row with Type {typeLabel}, Host {name} and Value {value}, and click its bin.",
         "picture": "records.jpg",
-        "highlights": [{ "rect": [0.913, 0.355, 0.026, 0.155] }],
-        "tip": "Only a few rows showing? Click SHOW MORE under the list."
+        "highlights": {
+          "byName": {
+            "@": [
+              { "rect": [0.183, 0.344, 0.763, 0.092], "kind": "row" },
+              { "rect": [0.913, 0.355, 0.026, 0.077] }
+            ],
+            "www": [
+              { "rect": [0.183, 0.436, 0.763, 0.093], "kind": "row" },
+              { "rect": [0.913, 0.432, 0.026, 0.078] }
+            ],
+            "*": [{ "rect": [0.913, 0.355, 0.026, 0.155] }]
+          }
+        },
+        "tip": "Remove only this row. Your email uses its own rows (MX), so leave those as they are and it keeps working. Only a few rows showing? Click SHOW MORE under the list."
       },
       {
         "id": "confirm",

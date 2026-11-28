@@ -44,10 +44,10 @@
       "size": [1400, 686],
       "checked": "2026-11-27",
       "slots": [
-        { "at": [0.334, 0.257], "text": "{now:@:type}" },
-        { "at": [0.505, 0.257], "text": "{now:@:value}" },
-        { "at": [0.334, 0.347], "text": "{now:www:type}" },
-        { "at": [0.505, 0.347], "text": "{now:www:value}" },
+        { "at": [0.334, 0.257], "text": "{row:@:type}" },
+        { "at": [0.505, 0.257], "text": "{row:@:value}" },
+        { "at": [0.334, 0.347], "text": "{row:www:type}" },
+        { "at": [0.505, 0.347], "text": "{row:www:value}" },
         { "at": [0.505, 0.439], "text": "{ns:1}" },
         { "at": [0.505, 0.531], "text": "{ns:2}" },
         { "at": [0.505, 0.621], "text": "_domainconnect.gd.domaincontrol.com." },
@@ -99,7 +99,7 @@
     "open": [
       {
         "id": "sign-in",
-        "text": "Open GoDaddy, and sign in with the account {domain} is in.",
+        "text": "Open GoDaddy and sign in to the account that holds {domain}.",
         "picture": "sign-in.jpg",
         "highlights": [
           { "rect": [0.329, 0.235, 0.341, 0.348] },
@@ -138,7 +138,7 @@
             "*": [{ "rect": [0.937, 0.211, 0.034, 0.55] }]
           }
         },
-        "tip": "Your list may have more rows than this; leave them as they are. Not on this page? Try the page numbers under the list."
+        "tip": "Your list may have more rows than this; leave them as they are. Your email uses its own rows (MX), so leave those as they are and it keeps working. Not on this page? Try the page numbers under the list."
       },
       {
         "id": "change-type",
@@ -198,7 +198,7 @@
     "remove": [
       {
         "id": "find-bin",
-        "text": "Find the row with Type {typeLabel} and Name {name}, and click its bin.",
+        "text": "Find the row with Type {typeLabel}, Name {name} and Value {value}, and click its bin.",
         "picture": "records.jpg",
         "highlights": {
           "byName": {
@@ -213,7 +213,7 @@
             "*": [{ "rect": [0.906, 0.211, 0.029, 0.55] }]
           }
         },
-        "tip": "Not on this page? Try the page numbers under the list."
+        "tip": "Remove only this row. Your email uses its own rows (MX), so leave those as they are and it keeps working. Not on this page? Try the page numbers under the list."
       },
       {
         "id": "confirm",

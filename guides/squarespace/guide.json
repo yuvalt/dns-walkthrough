@@ -29,7 +29,7 @@
     "open": [
       {
         "id": "sign-in",
-        "text": "Open Squarespace's Domains page, and sign in with the account {domain} is in.",
+        "text": "Open Squarespace's Domains page and sign in to the account that holds {domain}.",
         "tip": "Bought it through Google Domains? It's at Squarespace now.",
         "opensRecordsPage": true
       },
