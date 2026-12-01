@@ -13,7 +13,7 @@
   "toCheck": [
     "Whether clicking a row's bin asks for confirmation.",
     "The addresses a URL Redirect Record answers with, so a lookup's A records can be shown as Namecheap's list shows them.",
-    "The edit row of an MX record under Mail Settings, to picture its step."
+    "Whether an MX row under Mail Settings has a bin: none showed on the only MX row."
   ],
   "rules": { "apexName": "@", "nameFormat": "relative", "apexCname": false },
   "types": ["A", "CNAME", "TXT", "MX"],
@@ -122,6 +122,29 @@
           "width": 0.105
         }
       ]
+    },
+    "edit-TXT.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.374, 0.602], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.602], "text": "{value}", "size": 15, "color": "#333333", "width": 0.28 }
+      ]
+    },
+    "edit-MX.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.374, 0.602], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.602], "text": "{value}", "size": 15, "color": "#333333", "width": 0.165 },
+        {
+          "at": [0.661, 0.602],
+          "text": "{priority}",
+          "size": 15,
+          "color": "#333333",
+          "width": 0.105
+        }
+      ]
     }
   },
   "guides": {
@@ -181,11 +204,19 @@
       {
         "id": "change-value",
         "text": "Replace what is in Value with {value}, then click the green tick at the end of the row.",
-        "picture": "edit.jpg",
-        "highlights": [
-          { "rect": [0.482, 0.466, 0.287, 0.034] },
-          { "rect": [0.894, 0.465, 0.014, 0.031] }
-        ],
+        "picture": { "*": "edit.jpg", "TXT": "edit-TXT.jpg" },
+        "highlights": {
+          "byType": {
+            "*": [
+              { "rect": [0.482, 0.466, 0.287, 0.034] },
+              { "rect": [0.894, 0.465, 0.014, 0.031] }
+            ],
+            "TXT": [
+              { "rect": [0.482, 0.583, 0.287, 0.04] },
+              { "rect": [0.894, 0.584, 0.014, 0.036] }
+            ]
+          }
+        },
         "values": ["value"],
         "when": { "type": ["A", "AAAA", "CNAME", "CAA", "TXT"] }
       },
@@ -193,7 +224,13 @@
         "id": "change-mx",
         "text": "Replace what is in Mail Server with {value} and what is in Priority with {priority}, then click the green tick at the end of the row.",
         "when": { "type": ["MX"] },
-        "values": ["value", "priority"]
+        "values": ["value", "priority"],
+        "picture": "edit-MX.jpg",
+        "highlights": [
+          { "rect": [0.482, 0.583, 0.172, 0.04] },
+          { "rect": [0.661, 0.583, 0.109, 0.04] },
+          { "rect": [0.894, 0.584, 0.014, 0.036] }
+        ]
       }
     ],
     "add": [

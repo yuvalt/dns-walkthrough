@@ -15,8 +15,7 @@
   "toCheck": [
     "Whether saving a record whose Type was changed in the edit form keeps the new type.",
     "The delete confirmation's wording.",
-    "That the list shows \"Parked\" for GoDaddy's parking addresses.",
-    "The edit form of a TXT and of an MX record, to picture their steps."
+    "That the list shows \"Parked\" for GoDaddy's parking addresses."
   ],
   "rules": { "apexName": "@", "nameFormat": "relative", "apexCname": false },
   "types": ["A", "CNAME", "TXT", "MX"],
@@ -112,6 +111,25 @@
         { "at": [0.591, 0.655], "text": "{priority}", "width": 0.08 },
         { "at": [0.704, 0.655], "text": "{value}", "width": 0.14 }
       ]
+    },
+    "edit-TXT.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.424, 0.713], "text": "{name}", "width": 0.19 },
+        { "at": [0.648, 0.713], "text": "{value}", "width": 0.19 }
+      ]
+    },
+    "edit-MX.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.505, 0.449], "text": "Primary nameserver: {ns:1}" },
+        { "at": [0.684, 0.544], "text": "{domain}", "width": 0.095 },
+        { "at": [0.424, 0.7], "text": "{name}", "width": 0.135 },
+        { "at": [0.591, 0.7], "text": "{priority}", "width": 0.08 },
+        { "at": [0.704, 0.7], "text": "{value}", "width": 0.14 }
+      ]
     }
   },
   "guides": {
@@ -189,13 +207,24 @@
         "id": "change-txt",
         "text": "Replace what is in Value with {value}, then click Save.",
         "when": { "type": ["TXT"] },
-        "values": ["value"]
+        "values": ["value"],
+        "picture": "edit-TXT.jpg",
+        "highlights": [
+          { "rect": [0.636, 0.672, 0.212, 0.08] },
+          { "rect": [0.865, 0.778, 0.043, 0.047] }
+        ]
       },
       {
         "id": "change-mx",
         "text": "Put {priority} in Priority and replace what is in Value with {value}, then click Save.",
         "when": { "type": ["MX"] },
-        "values": ["priority", "value"]
+        "values": ["priority", "value"],
+        "picture": "edit-MX.jpg",
+        "highlights": [
+          { "rect": [0.58, 0.66, 0.1, 0.08] },
+          { "rect": [0.692, 0.66, 0.156, 0.08] },
+          { "rect": [0.865, 0.765, 0.043, 0.047] }
+        ]
       }
     ],
     "add": [
