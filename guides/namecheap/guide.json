@@ -26,6 +26,7 @@
     "CAA": "CAA Record"
   },
   "fieldNames": { "name": "Host", "value": "Value", "priority": "Priority" },
+  "fieldNamesByType": { "MX": { "value": "Mail Server" } },
   "notes": [
     "A new Namecheap domain has a URL Redirect Record on @ and a CNAME Record named www pointing at Namecheap's parking page.",
     "Host Records shows a few rows at first. SHOW MORE under the list shows the rest.",
@@ -48,9 +49,9 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.219, 0.389], "text": "{row:@:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.389], "text": "{row:@:value}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{row:@:value}", "color": "#5b9c9f", "width": 0.28 },
         { "at": [0.219, 0.481], "text": "{row:www:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.481], "text": "{row:www:value}", "color": "#5b9c9f" }
+        { "at": [0.482, 0.481], "text": "{row:www:value}", "color": "#5b9c9f", "width": 0.28 }
       ]
     },
     "edit.jpg": {
@@ -58,10 +59,10 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.219, 0.389], "text": "{now:@:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f", "width": 0.28 },
         { "at": [0.219, 0.479], "text": "{typeLabel}", "size": 15, "color": "#333333" },
-        { "at": [0.374, 0.483], "text": "{name}", "size": 15, "color": "#333333" },
-        { "at": [0.482, 0.483], "text": "{value}", "size": 15, "color": "#333333" }
+        { "at": [0.374, 0.483], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.483], "text": "{value}", "size": 15, "color": "#333333", "width": 0.28 }
       ]
     },
     "add-type.jpg": {
@@ -69,9 +70,9 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.219, 0.276], "text": "{now:@:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.276], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.276], "text": "{now:@:value}", "color": "#5b9c9f", "width": 0.28 },
         { "at": [0.219, 0.367], "text": "{now:www:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.367], "text": "{now:www:value}", "color": "#5b9c9f" }
+        { "at": [0.482, 0.367], "text": "{now:www:value}", "color": "#5b9c9f", "width": 0.28 }
       ]
     },
     "add-A.jpg": {
@@ -79,11 +80,11 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.219, 0.276], "text": "{now:@:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.276], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.276], "text": "{now:@:value}", "color": "#5b9c9f", "width": 0.28 },
         { "at": [0.219, 0.367], "text": "{now:www:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.367], "text": "{now:www:value}", "color": "#5b9c9f" },
-        { "at": [0.374, 0.461], "text": "{name}", "size": 15, "color": "#333333" },
-        { "at": [0.482, 0.461], "text": "{value}", "size": 15, "color": "#333333" }
+        { "at": [0.482, 0.367], "text": "{now:www:value}", "color": "#5b9c9f", "width": 0.28 },
+        { "at": [0.374, 0.461], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.461], "text": "{value}", "size": 15, "color": "#333333", "width": 0.28 }
       ]
     },
     "add-CNAME.jpg": {
@@ -91,19 +92,19 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.219, 0.389], "text": "{now:@:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f" },
+        { "at": [0.482, 0.389], "text": "{now:@:value}", "color": "#5b9c9f", "width": 0.28 },
         { "at": [0.219, 0.481], "text": "{now:www:type}", "color": "#5b9c9f" },
-        { "at": [0.482, 0.481], "text": "{now:www:value}", "color": "#5b9c9f" },
-        { "at": [0.374, 0.574], "text": "{name}", "size": 15, "color": "#333333" },
-        { "at": [0.482, 0.574], "text": "{value}", "size": 15, "color": "#333333" }
+        { "at": [0.482, 0.481], "text": "{now:www:value}", "color": "#5b9c9f", "width": 0.28 },
+        { "at": [0.374, 0.574], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.574], "text": "{value}", "size": 15, "color": "#333333", "width": 0.28 }
       ]
     },
     "add-TXT.jpg": {
       "size": [1400, 686],
       "checked": "2026-12-01",
       "slots": [
-        { "at": [0.374, 0.254], "text": "{name}", "size": 15, "color": "#333333" },
-        { "at": [0.482, 0.254], "text": "{value}", "size": 15, "color": "#333333" }
+        { "at": [0.374, 0.254], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.254], "text": "{value}", "size": 15, "color": "#333333", "width": 0.28 }
       ]
     },
     "mail-records.jpg": { "size": [1400, 686], "checked": "2026-12-01" },
@@ -111,9 +112,15 @@
       "size": [1400, 686],
       "checked": "2026-12-01",
       "slots": [
-        { "at": [0.374, 0.509], "text": "{name}", "size": 15, "color": "#333333" },
-        { "at": [0.482, 0.509], "text": "{value}", "size": 15, "color": "#333333" },
-        { "at": [0.661, 0.509], "text": "{priority}", "size": 15, "color": "#333333" }
+        { "at": [0.374, 0.509], "text": "{name}", "size": 15, "color": "#333333", "width": 0.085 },
+        { "at": [0.482, 0.509], "text": "{value}", "size": 15, "color": "#333333", "width": 0.165 },
+        {
+          "at": [0.661, 0.509],
+          "text": "{priority}",
+          "size": 15,
+          "color": "#333333",
+          "width": 0.105
+        }
       ]
     }
   },

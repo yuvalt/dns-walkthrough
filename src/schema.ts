@@ -42,6 +42,8 @@ export const Slot = z.object({
   weight: z.number().int().optional(),
   /** Text colour as the host's page draws it there. */
   color: z.string().optional(),
+  /** The room the text has, as a share of the picture's width: longer text ends with "…". */
+  width: z.number().positive().max(1).optional(),
 });
 
 /** One of `Slot`'s shapes, after defaults. */
@@ -128,6 +130,10 @@ export const Guide = z.object({
   typeLabels: z.partialRecord(RecordType, z.string()).default({}),
   /** What the host's form calls the name, value and priority fields. */
   fieldNames: z.object({ name: z.string(), value: z.string(), priority: z.string().default('Priority') }),
+  /** Where one type's form names a field otherwise (Namecheap's MX value is "Mail Server"). */
+  fieldNamesByType: z
+    .partialRecord(RecordType, z.object({ name: z.string(), value: z.string(), priority: z.string() }).partial())
+    .default({}),
   /** Values a lookup returns that the host's list shows differently. */
   shownAs: z.array(ShownAs).default([]),
   /** Facts about the host's pages worth knowing, whatever the reader is doing. */

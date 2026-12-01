@@ -128,7 +128,7 @@ describe('email records', () => {
     expect(ids(p)).toEqual(['open.sign-in', 'open.dns-page', 'mx-add.mail-add', 'mx-add.mail-fill', 'spf-add.add-new', 'spf-add.fill']);
     expect(p.steps.find((s) => s.id === 'mx-add.mail-fill')!.values.map((v) => [v.label, v.copy])).toEqual([
       ['Host', 'send'],
-      ['Value', 'feedback-smtp.example.net'],
+      ['Mail Server', 'feedback-smtp.example.net'],
       ['Priority', '10'],
     ]);
     expect(p.steps.find((s) => s.id === 'spf-add.fill')!.picture!.src).toBe('/dns-guides/namecheap/pictures/add-TXT.jpg');
@@ -139,6 +139,12 @@ describe('email records', () => {
     expect(ids(added)).toContain('mx-add.fill-mx');
     expect(ids(added)).not.toContain('mx-add.fill');
     expect(added.steps.find((s) => s.id === 'mx-add.save')!.picture!.src).toBe('/dns-guides/godaddy/pictures/add-MX.jpg');
+
+    const dkim: DesiredRecord = { id: 'dkim', type: 'TXT', name: 'resend._domainkey', value: `p=${'M'.repeat(200)}` };
+    const drawn = planFor('godaddy', empty, [dkim]).steps.find((s) => s.id === 'dkim-add.fill')!.picture!.slots;
+    const value = drawn.find((s) => s.text.startsWith('p='))!.text;
+    expect(value.endsWith('…')).toBe(true);
+    expect(value.length).toBeLessThan(40);
 
     const changed = planFor('godaddy', { ...empty, current: [{ type: 'MX', name: 'send', value: 'old.example.net', priority: 5 }] }, EMAIL);
     expect(ids(changed)).toContain('mx-edit.change-mx');

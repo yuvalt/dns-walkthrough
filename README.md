@@ -145,7 +145,8 @@ Steps for a type without pictures are shown as text, and `plan()` reports it in 
   whether it allows a CNAME on the domain itself.
 - `types`: the record types its steps were checked for on a real account. A step with no
   capture yet (a TXT or MX record's edit form) is text alone, and `toCheck` says so.
-- `typeLabels`, `fieldNames`: the host's own words ("A Record", "Host", "Data").
+- `typeLabels`, `fieldNames`: the host's own words ("A Record", "Host", "Data"), and
+  `fieldNamesByType` where one type's form says otherwise (Namecheap's MX: "Mail Server").
 - `shownAs`: values a lookup returns that the host's list shows differently (GoDaddy shows its
   parking addresses as "Parked").
 - `pictures`: each picture's size, the day it was checked, and its `slots`.
@@ -179,6 +180,9 @@ the real value, so the picture matches their screen. A slot's text may use:
   reader picks a row from, so a name with two records shows the one to act on;
 - `{ns:1}`, `{ns:2}`: the domain's nameservers;
 - plain text for what is the same for everyone at that host.
+
+A slot's `width`, a share of the picture's width, is the room its box has: a longer value, such
+as a signing key, ends with "…" there, and the step's Copy row offers all of it.
 
 ## Adding a host
 

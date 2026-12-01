@@ -228,7 +228,9 @@ function planStep(ctx: Ctx, st: Step, guideName: PlannedStep['guide'], action: A
     text: toParts(st.text, values),
     values: (st.values ?? []).flatMap((field): StepValue[] => {
       const copy = values[field as Field];
-      return copy === undefined ? [] : [{ field, label: guide.fieldNames[field], copy }];
+      if (copy === undefined) return [];
+      const byType = action ? guide.fieldNamesByType[action.record.type as RecordType] : undefined;
+      return [{ field, label: byType?.[field] ?? guide.fieldNames[field], copy }];
     }),
   };
 
@@ -265,11 +267,21 @@ function pictureFor(st: Step, action: Action | undefined, values: Values, ctx: C
     checked: info.checked,
     highlights: highlightsFor(st, action),
     slots: info.slots.flatMap((sl) => {
-      const text = slotText(sl.text, action, values, ctx);
-      if (!text) return [];
+      const full = slotText(sl.text, action, values, ctx);
+      if (!full) return [];
+      const text = sl.width ? fitted(full, sl.width * info.size[0], sl.size) : full;
       return [{ at: sl.at, text, size: sl.size, ...(sl.weight ? { weight: sl.weight } : {}), ...(sl.color ? { color: sl.color } : {}) }];
     }),
   };
+}
+
+/**
+ * Text cut to the room it has, ending with "…". The width of a character is guessed at 0.6 of
+ * the font size, wide enough for the hosts' sans-serif fonts, so a cut value never runs over.
+ */
+function fitted(text: string, room: number, size: number): string {
+  const most = Math.floor(room / (size * 0.6));
+  return text.length <= most ? text : `${text.slice(0, Math.max(most - 1, 1))}…`;
 }
 
 function highlightsFor(st: Step, action: Action | undefined): Highlight[] {

@@ -46,11 +46,11 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.334, 0.257], "text": "{row:@:type}" },
-        { "at": [0.505, 0.257], "text": "{row:@:value}" },
+        { "at": [0.505, 0.257], "text": "{row:@:value}", "width": 0.245 },
         { "at": [0.334, 0.347], "text": "{row:www:type}" },
-        { "at": [0.505, 0.347], "text": "{row:www:value}" },
-        { "at": [0.505, 0.439], "text": "{ns:1}" },
-        { "at": [0.505, 0.531], "text": "{ns:2}" },
+        { "at": [0.505, 0.347], "text": "{row:www:value}", "width": 0.245 },
+        { "at": [0.505, 0.439], "text": "{ns:1}", "width": 0.245 },
+        { "at": [0.505, 0.531], "text": "{ns:2}", "width": 0.245 },
         { "at": [0.505, 0.621], "text": "_domainconnect.gd.domaincontrol.com." },
         { "at": [0.505, 0.713], "text": "Primary nameserver: {ns:1}" }
       ]
@@ -59,11 +59,11 @@
       "size": [1400, 686],
       "checked": "2026-11-27",
       "slots": [
-        { "at": [0.648, 0.408], "text": "{value}" },
+        { "at": [0.648, 0.408], "text": "{value}", "width": 0.19 },
         { "at": [0.334, 0.71], "text": "{now:www:type}" },
-        { "at": [0.505, 0.71], "text": "{now:www:value}" },
-        { "at": [0.505, 0.802], "text": "{ns:1}" },
-        { "at": [0.505, 0.892], "text": "{ns:2}" },
+        { "at": [0.505, 0.71], "text": "{now:www:value}", "width": 0.245 },
+        { "at": [0.505, 0.802], "text": "{ns:1}", "width": 0.245 },
+        { "at": [0.505, 0.892], "text": "{ns:2}", "width": 0.245 },
         { "at": [0.505, 0.984], "text": "_domainconnect.gd.domaincontrol.com." }
       ]
     },
@@ -72,10 +72,10 @@
       "checked": "2026-11-27",
       "slots": [
         { "at": [0.334, 0.257], "text": "{now:@:type}" },
-        { "at": [0.505, 0.257], "text": "{now:@:value}" },
-        { "at": [0.648, 0.465], "text": "{value}" },
-        { "at": [0.505, 0.767], "text": "{ns:1}" },
-        { "at": [0.505, 0.857], "text": "{ns:2}" },
+        { "at": [0.505, 0.257], "text": "{now:@:value}", "width": 0.245 },
+        { "at": [0.648, 0.465], "text": "{value}", "width": 0.19 },
+        { "at": [0.505, 0.767], "text": "{ns:1}", "width": 0.245 },
+        { "at": [0.505, 0.857], "text": "{ns:2}", "width": 0.245 },
         { "at": [0.505, 0.949], "text": "_domainconnect.gd.domaincontrol.com." }
       ]
     },
@@ -83,34 +83,34 @@
       "size": [1400, 686],
       "checked": "2026-11-27",
       "slots": [
-        { "at": [0.424, 0.806], "text": "{name}" },
-        { "at": [0.648, 0.806], "text": "{value}" }
+        { "at": [0.424, 0.806], "text": "{name}", "width": 0.19 },
+        { "at": [0.648, 0.806], "text": "{value}", "width": 0.19 }
       ]
     },
     "add-CNAME.jpg": {
       "size": [1400, 686],
       "checked": "2026-11-27",
       "slots": [
-        { "at": [0.424, 0.64], "text": "{name}" },
-        { "at": [0.648, 0.64], "text": "{value}" }
+        { "at": [0.424, 0.64], "text": "{name}", "width": 0.19 },
+        { "at": [0.648, 0.64], "text": "{value}", "width": 0.19 }
       ]
     },
     "add-TXT.jpg": {
       "size": [1400, 686],
       "checked": "2026-12-01",
       "slots": [
-        { "at": [0.424, 0.64], "text": "{name}" },
-        { "at": [0.648, 0.64], "text": "{value}" }
+        { "at": [0.424, 0.64], "text": "{name}", "width": 0.19 },
+        { "at": [0.648, 0.64], "text": "{value}", "width": 0.19 }
       ]
     },
     "add-MX.jpg": {
       "size": [1400, 686],
       "checked": "2026-12-01",
       "slots": [
-        { "at": [0.684, 0.499], "text": "{domain}" },
-        { "at": [0.424, 0.655], "text": "{name}" },
-        { "at": [0.591, 0.655], "text": "{priority}" },
-        { "at": [0.704, 0.655], "text": "{value}" }
+        { "at": [0.684, 0.499], "text": "{domain}", "width": 0.095 },
+        { "at": [0.424, 0.655], "text": "{name}", "width": 0.135 },
+        { "at": [0.591, 0.655], "text": "{priority}", "width": 0.08 },
+        { "at": [0.704, 0.655], "text": "{value}", "width": 0.14 }
       ]
     }
   },
