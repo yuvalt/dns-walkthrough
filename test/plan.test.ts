@@ -115,6 +115,37 @@ describe('Namecheap', () => {
   });
 });
 
+describe('email records', () => {
+  const EMAIL: DesiredRecord[] = [
+    { id: 'mx', type: 'MX', name: 'send', value: 'feedback-smtp.example.net', priority: 10 },
+    { id: 'spf', type: 'TXT', name: 'send', value: 'v=spf1 include:example.net ~all' },
+  ];
+  const empty = { label: '', domain: 'harbourhair.com', nameservers: [], current: [] };
+
+  it('adds an MX under Mail Settings at Namecheap, and a TXT under Host Records', () => {
+    const p = planFor('namecheap', empty, EMAIL);
+
+    expect(ids(p)).toEqual(['open.sign-in', 'open.dns-page', 'mx-add.mail-add', 'mx-add.mail-fill', 'spf-add.add-new', 'spf-add.fill']);
+    expect(p.steps.find((s) => s.id === 'mx-add.mail-fill')!.values.map((v) => [v.label, v.copy])).toEqual([
+      ['Host', 'send'],
+      ['Value', 'feedback-smtp.example.net'],
+      ['Priority', '10'],
+    ]);
+    expect(p.steps.find((s) => s.id === 'spf-add.fill')!.picture!.src).toBe('/dns-guides/namecheap/pictures/add-TXT.jpg');
+  });
+
+  it('adds an MX with its priority at GoDaddy, and changes an MX already on the name', () => {
+    const added = planFor('godaddy', empty, EMAIL);
+    expect(ids(added)).toContain('mx-add.fill-mx');
+    expect(ids(added)).not.toContain('mx-add.fill');
+    expect(added.steps.find((s) => s.id === 'mx-add.save')!.picture!.src).toBe('/dns-guides/godaddy/pictures/add-MX.jpg');
+
+    const changed = planFor('godaddy', { ...empty, current: [{ type: 'MX', name: 'send', value: 'old.example.net', priority: 5 }] }, EMAIL);
+    expect(ids(changed)).toContain('mx-edit.change-mx');
+    expect(ids(changed)).not.toContain('mx-edit.change-value');
+  });
+});
+
 describe('Squarespace, written before it was captured', () => {
   it('walks through in text alone, and says so', () => {
     const p = planFor('squarespace', SCENARIOS.squarespace!.empty!);

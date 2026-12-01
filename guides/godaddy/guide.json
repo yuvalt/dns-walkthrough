@@ -15,10 +15,11 @@
   "toCheck": [
     "Whether saving a record whose Type was changed in the edit form keeps the new type.",
     "The delete confirmation's wording.",
-    "That the list shows \"Parked\" for GoDaddy's parking addresses."
+    "That the list shows \"Parked\" for GoDaddy's parking addresses.",
+    "The edit form of a TXT and of an MX record, to picture their steps."
   ],
   "rules": { "apexName": "@", "nameFormat": "relative", "apexCname": false },
-  "types": ["A", "CNAME"],
+  "types": ["A", "CNAME", "TXT", "MX"],
   "fieldNames": { "name": "Name", "value": "Value", "priority": "Priority" },
   "shownAs": [
     { "match": { "type": "A", "value": "3.33.130.190" }, "show": { "value": "Parked" } },
@@ -93,6 +94,24 @@
         { "at": [0.424, 0.64], "text": "{name}" },
         { "at": [0.648, 0.64], "text": "{value}" }
       ]
+    },
+    "add-TXT.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.424, 0.64], "text": "{name}" },
+        { "at": [0.648, 0.64], "text": "{value}" }
+      ]
+    },
+    "add-MX.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.684, 0.499], "text": "{domain}" },
+        { "at": [0.424, 0.655], "text": "{name}" },
+        { "at": [0.591, 0.655], "text": "{priority}" },
+        { "at": [0.704, 0.655], "text": "{value}" }
+      ]
     }
   },
   "guides": {
@@ -153,11 +172,30 @@
         "picture": { "A": "edit-A.jpg", "CNAME": "edit-CNAME.jpg" },
         "highlights": {
           "byType": {
-            "A": [{ "rect": [0.636, 0.369, 0.212, 0.079] }, { "rect": [0.865, 0.595, 0.043, 0.047] }],
-            "CNAME": [{ "rect": [0.636, 0.426, 0.212, 0.079] }, { "rect": [0.865, 0.65, 0.043, 0.047] }]
+            "A": [
+              { "rect": [0.636, 0.369, 0.212, 0.079] },
+              { "rect": [0.865, 0.595, 0.043, 0.047] }
+            ],
+            "CNAME": [
+              { "rect": [0.636, 0.426, 0.212, 0.079] },
+              { "rect": [0.865, 0.65, 0.043, 0.047] }
+            ]
           }
         },
+        "values": ["value"],
+        "when": { "type": ["A", "AAAA", "CNAME", "CAA"] }
+      },
+      {
+        "id": "change-txt",
+        "text": "Replace what is in Value with {value}, then click Save.",
+        "when": { "type": ["TXT"] },
         "values": ["value"]
+      },
+      {
+        "id": "change-mx",
+        "text": "Put {priority} in Priority and replace what is in Value with {value}, then click Save.",
+        "when": { "type": ["MX"] },
+        "values": ["priority", "value"]
       }
     ],
     "add": [
@@ -171,26 +209,46 @@
       {
         "id": "fill",
         "text": "Choose {typeLabel} under Type. Put {name} in Name and {value} in Value.",
-        "picture": { "A": "add-A.jpg", "CNAME": "add-CNAME.jpg" },
+        "picture": { "A": "add-A.jpg", "CNAME": "add-CNAME.jpg", "TXT": "add-TXT.jpg" },
         "highlights": {
           "byType": {
             "A": [
               { "rect": [0.3, 0.767, 0.548, 0.08] },
               { "rect": [0.636, 0.872, 0.111, 0.035], "kind": "ignore", "label": "notThis" }
             ],
-            "CNAME": [{ "rect": [0.3, 0.601, 0.548, 0.08] }]
+            "CNAME": [{ "rect": [0.3, 0.601, 0.548, 0.08] }],
+            "TXT": [{ "rect": [0.3, 0.601, 0.548, 0.08] }]
           }
         },
-        "values": ["name", "value"]
+        "values": ["name", "value"],
+        "when": { "type": ["A", "AAAA", "CNAME", "TXT", "CAA"] }
+      },
+      {
+        "id": "fill-mx",
+        "text": "Choose MX under Type. Put {name} in Name, {priority} in Priority and {value} in Value.",
+        "picture": "add-MX.jpg",
+        "when": { "type": ["MX"] },
+        "highlights": [
+          { "rect": [0.3, 0.615, 0.548, 0.08] },
+          { "rect": [0.58, 0.723, 0.109, 0.032], "kind": "ignore", "label": "notThis" }
+        ],
+        "values": ["name", "priority", "value"]
       },
       {
         "id": "save",
         "text": "Click Save.",
-        "picture": { "A": "add-A.jpg", "CNAME": "add-CNAME.jpg" },
+        "picture": {
+          "A": "add-A.jpg",
+          "CNAME": "add-CNAME.jpg",
+          "TXT": "add-TXT.jpg",
+          "MX": "add-MX.jpg"
+        },
         "highlights": {
           "byType": {
             "A": [{ "rect": [0.87, 0.962, 0.041, 0.038] }],
-            "CNAME": [{ "rect": [0.87, 0.741, 0.041, 0.045] }]
+            "CNAME": [{ "rect": [0.87, 0.741, 0.041, 0.045] }],
+            "TXT": [{ "rect": [0.87, 0.741, 0.041, 0.045] }],
+            "MX": [{ "rect": [0.869, 0.815, 0.043, 0.045] }]
           }
         }
       }
@@ -215,10 +273,7 @@
         },
         "tip": "Remove only this row. Your email uses its own rows (MX), so leave those as they are and it keeps working. Not on this page? Try the page numbers under the list."
       },
-      {
-        "id": "confirm",
-        "text": "Confirm that you want to delete it."
-      }
+      { "id": "confirm", "text": "Confirm that you want to delete it." }
     ]
   }
 }

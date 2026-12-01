@@ -1,6 +1,6 @@
 {
   "name": "@yuvalt/dns-walkthrough",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Step-by-step, picture-based instructions for changing DNS records at each DNS host, and the engine that turns the records you need into the steps your customer follows.",
   "license": "MIT",
   "author": "Yuval Tal",

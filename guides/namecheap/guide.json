@@ -12,10 +12,11 @@
   "status": "pictures",
   "toCheck": [
     "Whether clicking a row's bin asks for confirmation.",
-    "The addresses a URL Redirect Record answers with, so a lookup's A records can be shown as Namecheap's list shows them."
+    "The addresses a URL Redirect Record answers with, so a lookup's A records can be shown as Namecheap's list shows them.",
+    "The edit row of an MX record under Mail Settings, to picture its step."
   ],
   "rules": { "apexName": "@", "nameFormat": "relative", "apexCname": false },
-  "types": ["A", "CNAME"],
+  "types": ["A", "CNAME", "TXT", "MX"],
   "typeLabels": {
     "A": "A Record",
     "AAAA": "AAAA Record",
@@ -38,7 +39,9 @@
     "dns-page.jpg": {
       "size": [1400, 686],
       "checked": "2026-11-27",
-      "slots": [{ "at": [0.226, 0.382], "text": "{domain}", "size": 24, "weight": 600, "color": "#333333" }]
+      "slots": [
+        { "at": [0.226, 0.382], "text": "{domain}", "size": 24, "weight": 600, "color": "#333333" }
+      ]
     },
     "records.jpg": {
       "size": [1400, 686],
@@ -94,6 +97,24 @@
         { "at": [0.374, 0.574], "text": "{name}", "size": 15, "color": "#333333" },
         { "at": [0.482, 0.574], "text": "{value}", "size": 15, "color": "#333333" }
       ]
+    },
+    "add-TXT.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.374, 0.254], "text": "{name}", "size": 15, "color": "#333333" },
+        { "at": [0.482, 0.254], "text": "{value}", "size": 15, "color": "#333333" }
+      ]
+    },
+    "mail-records.jpg": { "size": [1400, 686], "checked": "2026-12-01" },
+    "add-MX.jpg": {
+      "size": [1400, 686],
+      "checked": "2026-12-01",
+      "slots": [
+        { "at": [0.374, 0.509], "text": "{name}", "size": 15, "color": "#333333" },
+        { "at": [0.482, 0.509], "text": "{value}", "size": 15, "color": "#333333" },
+        { "at": [0.661, 0.509], "text": "{priority}", "size": 15, "color": "#333333" }
+      ]
     }
   },
   "guides": {
@@ -133,7 +154,15 @@
             "*": [{ "rect": [0.183, 0.344, 0.763, 0.185] }]
           }
         },
-        "tip": "Only a few rows showing? Click SHOW MORE under the list. Leave the other rows as they are. Your email uses its own rows (MX), so leave those as they are and it keeps working."
+        "tip": "Only a few rows showing? Click SHOW MORE under the list. Leave the other rows as they are. Your email uses its own rows (MX), so leave those as they are and it keeps working.",
+        "when": { "type": ["A", "AAAA", "CNAME", "CAA", "TXT"] }
+      },
+      {
+        "id": "find-mail-row",
+        "text": "Under Mail Settings, further down, click the row with Host {name}.",
+        "picture": "mail-records.jpg",
+        "when": { "type": ["MX"] },
+        "highlights": [{ "rect": [0.183, 0.372, 0.763, 0.092] }]
       },
       {
         "id": "change-type",
@@ -150,7 +179,14 @@
           { "rect": [0.482, 0.466, 0.287, 0.034] },
           { "rect": [0.894, 0.465, 0.014, 0.031] }
         ],
-        "values": ["value"]
+        "values": ["value"],
+        "when": { "type": ["A", "AAAA", "CNAME", "CAA", "TXT"] }
+      },
+      {
+        "id": "change-mx",
+        "text": "Replace what is in Mail Server with {value} and what is in Priority with {priority}, then click the green tick at the end of the row.",
+        "when": { "type": ["MX"] },
+        "values": ["value", "priority"]
       }
     ],
     "add": [
@@ -162,15 +198,17 @@
         "highlights": {
           "byType": {
             "A": [{ "rect": [0.219, 0.48, 0.136, 0.042] }],
-            "CNAME": [{ "rect": [0.219, 0.703, 0.136, 0.031] }]
+            "CNAME": [{ "rect": [0.219, 0.703, 0.136, 0.031] }],
+            "TXT": [{ "rect": [0.219, 0.441, 0.136, 0.04] }]
           }
         },
-        "tip": "Not the ADD NEW RECORD under Mail Settings, further down: that one is for email."
+        "tip": "Not the ADD NEW RECORD under Mail Settings, further down: that one is for email.",
+        "when": { "type": ["A", "AAAA", "CNAME", "TXT", "CAA"] }
       },
       {
         "id": "fill",
         "text": "Put {name} in Host and {value} in Value, then click the green tick.",
-        "picture": { "A": "add-A.jpg", "CNAME": "add-CNAME.jpg" },
+        "picture": { "A": "add-A.jpg", "CNAME": "add-CNAME.jpg", "TXT": "add-TXT.jpg" },
         "highlights": {
           "byType": {
             "A": [
@@ -182,10 +220,40 @@
               { "rect": [0.374, 0.56, 0.091, 0.034] },
               { "rect": [0.482, 0.56, 0.287, 0.034] },
               { "rect": [0.894, 0.558, 0.014, 0.031] }
+            ],
+            "TXT": [
+              { "rect": [0.374, 0.233, 0.091, 0.035] },
+              { "rect": [0.482, 0.233, 0.287, 0.035] },
+              { "rect": [0.894, 0.232, 0.014, 0.031] }
             ]
           }
         },
-        "values": ["name", "value"]
+        "values": ["name", "value"],
+        "when": { "type": ["A", "AAAA", "CNAME", "TXT", "CAA"] }
+      },
+      {
+        "id": "mail-add",
+        "text": "Scroll down to Mail Settings. Set it to Custom MX if it shows something else, then click the ADD NEW RECORD under it.",
+        "picture": "mail-records.jpg",
+        "when": { "type": ["MX"] },
+        "highlights": [
+          { "rect": [0.379, 0.122, 0.174, 0.035], "kind": "row" },
+          { "rect": [0.219, 0.485, 0.098, 0.042] }
+        ],
+        "tip": "Mail Settings showing Email Forwarding or Private Email? Changing it to Custom MX turns that off."
+      },
+      {
+        "id": "mail-fill",
+        "text": "Put {name} in Host, {value} in Mail Server and {priority} in Priority, then click the green tick.",
+        "picture": "add-MX.jpg",
+        "when": { "type": ["MX"] },
+        "highlights": [
+          { "rect": [0.374, 0.491, 0.091, 0.035] },
+          { "rect": [0.482, 0.491, 0.171, 0.035] },
+          { "rect": [0.661, 0.491, 0.109, 0.035] },
+          { "rect": [0.894, 0.489, 0.014, 0.031] }
+        ],
+        "values": ["name", "value", "priority"]
       }
     ],
     "remove": [
@@ -206,12 +274,18 @@
             "*": [{ "rect": [0.913, 0.355, 0.026, 0.155] }]
           }
         },
-        "tip": "Remove only this row. Your email uses its own rows (MX), so leave those as they are and it keeps working. Only a few rows showing? Click SHOW MORE under the list."
+        "tip": "Remove only this row. Your email uses its own rows (MX), so leave those as they are and it keeps working. Only a few rows showing? Click SHOW MORE under the list.",
+        "when": { "type": ["A", "AAAA", "CNAME", "TXT", "CAA"] }
       },
       {
-        "id": "confirm",
-        "text": "If Namecheap asks, confirm that you want to delete it."
-      }
+        "id": "find-mail-row",
+        "text": "Under Mail Settings, find the row with Host {name} and Value {value}, and click its bin.",
+        "picture": "mail-records.jpg",
+        "when": { "type": ["MX"] },
+        "highlights": [{ "rect": [0.183, 0.372, 0.763, 0.092], "kind": "row" }],
+        "tip": "Remove only this row. No bin? Hover over the row to show it."
+      },
+      { "id": "confirm", "text": "If Namecheap asks, confirm that you want to delete it." }
     ]
   }
 }

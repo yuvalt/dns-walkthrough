@@ -94,7 +94,9 @@ describe.each(hostIds())('guide %s', (id) => {
   it('has a picture for every type it says it covers, wherever a step varies by type', () => {
     for (const [kind, step] of allSteps(g)) {
       if (!step.picture || typeof step.picture === 'string' || step.picture['*']) continue;
-      for (const type of g.types) expect(step.picture[type], `${kind}.${step.id} has no picture for ${type}`).toBeDefined();
+      const { when } = step;
+      const types = typeof when === 'object' ? g.types.filter((t) => when.type.includes(t)) : g.types;
+      for (const type of types) expect(step.picture[type], `${kind}.${step.id} has no picture for ${type}`).toBeDefined();
     }
   });
 });

@@ -143,7 +143,8 @@ Steps for a type without pictures are shown as text, and `plan()` reports it in 
 - `recordsPage`: the page where a domain's records are changed (`{domain}` is filled in).
 - `rules`: what the host calls the domain itself (`@`), whether names are relative or full, and
   whether it allows a CNAME on the domain itself.
-- `types`: the record types whose steps have pictures.
+- `types`: the record types its steps were checked for on a real account. A step with no
+  capture yet (a TXT or MX record's edit form) is text alone, and `toCheck` says so.
 - `typeLabels`, `fieldNames`: the host's own words ("A Record", "Host", "Data").
 - `shownAs`: values a lookup returns that the host's list shows differently (GoDaddy shows its
   parking addresses as "Parked").
